@@ -1,0 +1,15 @@
+/build/
+/cmake-build-*/
+/Testing/
+.cache/
+compile_commands.json
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.vscode/
+.idea/
+.DS_Store
+*.o
+*.a
+*.tmp
