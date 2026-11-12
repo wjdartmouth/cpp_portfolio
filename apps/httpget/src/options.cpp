@@ -139,10 +139,14 @@ ParseOutcome parse_args(const std::vector<std::string>& args, std::ostream& out,
     app.add_option("urls", urls, "URLs to fetch. A single '-' reads URLs from stdin");
 
     try {
-        // CLI11 consumes the vector from the back, matching parse(argc, argv).
+        // CLI11 pops arguments from the back, matching parse(argc, argv). Copy with
+        // indexes: assigning from reverse iterators trips -Wnull-dereference on GCC -O3.
         std::vector<std::string> cli_args;
         if (args.size() > 1) {
-            cli_args.assign(args.rbegin(), args.rend() - 1);
+            cli_args.reserve(args.size() - 1);
+            for (std::size_t index = args.size(); index-- > 1;) {
+                cli_args.push_back(args[index]);
+            }
         }
         app.parse(cli_args);
     } catch (const CLI::ParseError& error) {
