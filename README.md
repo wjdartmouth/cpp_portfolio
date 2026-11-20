@@ -1,6 +1,10 @@
-# C++ Portfolio
+# cpp_portfolio
 
-Three programs a person can actually run, built like a small production repository: C++23, CMake, tests, and sanitizers. There is no framework tying them together. They share one library, `sqlitepp`, because both persistence tools need the same RAII around SQLite and nothing more.
+[![CI](https://github.com/wjdartmouth/cpp_portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wjdartmouth/cpp_portfolio/actions/workflows/ci.yml)
+
+Jian Wang
+
+Three C++23 programs and one shared library. `httpget` fetches URLs concurrently, `markd` serves a local bookmark API, and `spend` records expenses as integer cents. `sqlitepp` is the only shared code: both tools that store data need the same RAII around SQLite.
 
 | Program | Binary | What it is for |
 | --- | --- | --- |
